@@ -2,8 +2,9 @@
 	"name": "template-minimal-app",
 	"version": "0.1.0",
 	"scripts": {
+    "postinstall": "node scripts/ci-helper.cjs",
 		"dev": "concurrently -k -n BUILD,SERVE -c blue,green \"tsup --sourcemap inline --watch\" \"serve dist -l 8080 --cors\"",
-		"build": "tsup",
+		"build": "node scripts/ci-helper.cjs && tsup",
 		"test": "vitest run",
 		"test:watch": "vitest watch",
 		"test:coverage": "vitest run --coverage",
